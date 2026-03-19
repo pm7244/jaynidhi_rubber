@@ -1,0 +1,522 @@
+import React, { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import StandardPageLayout from '../../common/StandardPageLayout';
+import FormSection from '../../common/FormSection';
+import InputField from '../../common/InputField';
+import StatusSelector from '../../common/StatusSelector';
+import Filemanagermain from "../fileManager/filemanagermain";
+import SunEditor from "suneditor-react";
+
+const FranchiseOverview = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    sort_order:'',
+    des: '',
+    image: '',
+    status: 1
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [franchiseOverview, setFranchiseOverview] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [Image, setImage] = useState([]);
+  const [managerOpener, setManagerOpener] = useState(false);
+const [formKey, setFormKey] = useState('new');
+
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+   useEffect(() => {
+      if (Image && Image.length > 0) {
+        setFormData((prev) => ({
+          ...prev,
+          image: JSON.stringify(Image),
+        }));
+      } else {
+        setFormData((prev) => ({
+          ...prev,
+          image: "",
+        }));
+      }
+    }, [Image]);
+  
+
+ 
+  const fetchData = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.VITE_CMS_URL}api/getallfranchise_overview`);
+      if (response.ok) {
+        const result = await response.json();
+        setFranchiseOverview(result.data || []);
+        // If editing, populate form with current data
+        if (editingId) {
+          const editItem = result.data.find(item => item.f_id === editingId);
+          if (editItem) {
+            setFormData({
+              image: editItem.image || '',
+              name: editItem.name || '',
+            sort_order: editItem.sort_order || '',
+              des: editItem.des || '',
+              status: editItem.status || 1
+            });
+
+                 if (editItem.image) {
+              let imgData = [];
+              try {
+                imgData = typeof editItem.image === "string"
+                  ? JSON.parse(editItem.image)
+                  : editItem.image;
+                imgData = Array.isArray(imgData) ? imgData : [imgData];
+              } catch (err) {
+                console.warn("Error parsing image:", err);
+              }
+              setImage(imgData);
+            }
+
+         
+
+          }
+        }
+      } else {
+        toast.error('Failed to fetch franchise Overview');
+      }
+    } catch (error) {
+      console.error('Error fetching franchise Overview:', error);
+      toast.error('Error fetching franchise Overview');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Front-end validation
+    if (!formData.name.trim()) {
+      toast.error("Overview Name is required");
+      setIsSubmitting(false);
+      return;
+    }
+
+
+    if (!formData.des.trim()) {
+      toast.error("Description is required");
+      setIsSubmitting(false);
+      return;
+    }
+
+      if (!formData.image || Image.length === 0) {
+          toast.error("Image is required");
+          setIsSubmitting(false);
+          return;
+        }
+
+
+
+    try {
+      const requestData = {
+        image: formData.image,
+        name: formData.name,
+        sort_order: formData.sort_order,
+        des: formData.des,
+        status: formData.status
+      };
+
+      const url = editingId
+        ? `${import.meta.env.VITE_CMS_URL}api/updatebyidfranchise_overview/${editingId}`
+        : `${import.meta.env.VITE_CMS_URL}api/createfranchise_overview`;
+
+      const method = editingId ? 'PUT' : 'POST';
+
+      const response = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData),
+      });
+
+      if (response.ok) {
+        toast.success(editingId ? 'Franchise Overview updated successfully!' : 'Franchise Overview created successfully!');
+        setFormData({
+          name: '',
+          sort_order:'',
+          des: '',
+          image: '',
+          status: 1
+        });
+        setImage([]);
+        setEditingId(null);
+        fetchData();
+      } else {
+        toast.error('Failed to save franchise Overview');
+      }
+    } catch (error) {
+      console.error('Error saving franchise Overview:', error);
+      toast.error('Error saving franchise Overview');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+
+ const handleEdit = (franchiseModel) => {
+  setEditingId(franchiseModel.f_id);
+
+  // Set form fields
+  setFormData({
+    name: franchiseModel.name || '',
+    sort_order: franchiseModel.sort_order || '',
+    des: franchiseModel.des || '',
+       image: franchiseModel.image || '',
+    status: franchiseModel.status || 1
+  });
+
+   // Parse image
+  if (franchiseModel.image) {
+    let imgData = [];
+    try {
+      imgData = typeof franchiseModel.image === "string"
+        ? JSON.parse(franchiseModel.image)
+        : franchiseModel.image;
+      imgData = Array.isArray(imgData) ? imgData : [imgData];
+    } catch (err) {
+      console.warn("Error parsing image:", err);
+    }
+    setImage(imgData);
+  } else {
+    setImage([]);
+  }
+
+};
+
+
+
+
+  const handleDelete = async (id) => {
+    if (window.confirm('Are you sure you want to delete this franchiseModel?')) {
+      try {
+        const response = await fetch(`${import.meta.env.VITE_CMS_URL}api/deletebyidfranchise_overview/${id}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          toast.success('Franchise Overview deleted successfully!');
+          fetchData();
+        } else {
+          toast.error('Failed to delete franchise Overview');
+        }
+      } catch (error) {
+        console.error('Error deleting franchise Overview:', error);
+        toast.error('Error deleting franchise Overview');
+      }
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleCancel = () => {
+  setEditingId(null);
+  setFormData({ image:'', name:'', des:'', status:1 });
+  setFormKey(Date.now());
+};
+
+
+
+  if (loading) {
+    return (
+      <StandardPageLayout pageTitle="Franchise Overview Management">
+        <div className="col-span-12">
+          <div className="box">
+            <div className="box-body">
+              <p>Loading...</p>
+            </div>
+          </div>
+        </div>
+      </StandardPageLayout>
+    );
+  }
+
+  return managerOpener === 1 ? (
+    <Filemanagermain
+      file={Image}
+      fileSetter={setImage}
+      openSetter={() => setManagerOpener(false)}
+      maxFiles={1}
+      ratio={685 / 390}
+      type="image"
+    />
+  ) : (
+
+    <StandardPageLayout
+      pageTitle="Franchise Overview Management"
+      onSubmit={handleSubmit}
+      isSubmitting={isSubmitting}
+    >
+      {/* Left Column */}
+      <div className="col-span-12 xxl:col-span-12">
+        {/* Form Section */}
+        <FormSection title="Franchise Overview Information">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <InputField
+              label="Overview Name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleInputChange}
+              required
+              placeholder="Enter Overview Name"
+            />
+
+
+            <InputField
+              label="Sort Order"
+              name="sort_order"
+              type="text"
+              value={formData.sort_order}
+              onChange={handleInputChange}
+              placeholder="Enter sort number"
+            />
+          </div>
+
+
+
+        
+
+            <div>
+                <label className="ti-form-label">Overview Description</label>
+
+                <SunEditor
+                    key={formKey}
+                  setContents={formData.des || ""}
+                  onChange={(value) =>
+                    setFormData((prev) => ({ ...prev, des: value }))
+                  }
+                  setOptions={{
+                    height: 260,
+                    lineHeight: 2.5,
+                    buttonList: [
+                      ["undo", "redo"],
+                      ["font", "fontSize"],
+                      ["paragraphStyle", "blockquote"],
+                      [
+                        "bold",
+                        "underline",
+                        "italic",
+                        "strike",
+                        "subscript",
+                        "superscript",
+                      ],
+                      ["fontColor", "hiliteColor"],
+                      ["align", "list", "lineHeight"],
+                      ["outdent", "indent"],
+                      ["table", "horizontalRule", "link", "image", "video"],
+                      ["preview", "print"],
+                      ["removeFormat"],
+                    ],
+                    font: [
+                      "Arial", "Comic Sans MS", "Courier New", "Georgia", "Impact", "Tahoma",
+                      "Times New Roman", "Trebuchet MS", "Verdana", "Poppins", "Montserrat",
+                      "Roboto", "Lato", "Open Sans", "Raleway", "Playfair Display",
+                      "Merriweather", "Oswald", "Nunito", "Quicksand", "Ubuntu",
+                      "Dancing Script",
+                    ],
+                    defaultTag: "div",
+                    minHeight: "300px",
+                    showPathLabel: false,
+                    attributesWhitelist: {
+                      all: "style",
+                      table: "cellpadding|width|cellspacing|height|style",
+                      tr: "valign|style",
+                      td: "styleinsert|height|style",
+                      img: "title|alt|src|style",
+                    },
+                  }}
+                />
+              </div>
+
+
+               {/* Image */}
+          <div className="mb-4">
+            <label className="ti-form-label">Image</label>
+            <div className="space-y-2">
+              <button
+                type="button"
+                className="ti-btn ti-btn-outline-primary w-full"
+                onClick={() => setManagerOpener(1)}
+              >
+                {Image.length > 0 ? "Change Image" : "Select Image"}
+              </button>
+
+              {Image.length > 0 && (
+                <div className="relative mt-2">
+                  <img
+                    src={`${import.meta.env.VITE_CMS_URL}api/transform/${Image[0]}`}
+                    className="w-24 h-24 w-full object-cover border"
+                    alt="Model Image"
+                    onError={(e) => (e.target.src = "/placeholder-image.png")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setImage([])}
+                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+      {/* Right Column */}
+      <div className="col-span-12 xxl:col-span-12">
+        <StatusSelector
+          value={formData.status}
+          onChange={(value) => setFormData(prev => ({ ...prev, status: value }))}
+        />
+      </div>
+          
+        </FormSection>
+
+        {editingId && (
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
+            >
+              Cancel Edit
+            </button>
+          </div>
+        )}
+      </div>
+
+
+
+      {/* Existing Franchise Overview Section - Full Width */}
+      <div className="col-span-12">
+        <FormSection title=" All Franchise Overview">
+          {franchiseOverview.length === 0 ? (
+            <p className="text-gray-500">No Franchise Overview found.</p>
+          ) : (
+            <div className="app-container">
+              <table
+                id="delete-datatable"
+                className="ti-custom-table ti-custom-table-head ti-custom-table-hover"
+              >
+                <thead>
+                  <tr className="border-b">
+                    <th className="w-10 text-center">#</th>
+                    <th>Name</th>
+                    <th>Sort Order</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {franchiseOverview.map((franchiseModel) => (
+                    <FranchiseModelRow
+                      key={franchiseModel.f_id}
+                      franchiseModel={franchiseModel}
+                      editingId={editingId}
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </FormSection>
+      </div>
+    </StandardPageLayout>
+  );
+};
+
+// Franchise Overview row component matching career enquiries structure
+const FranchiseModelRow = ({ franchiseModel, editingId, onEdit, onDelete }) => {
+  return (
+    <tr className={editingId === franchiseModel.f_id ? 'bg-blue-50' : ''}>
+      <td className="text-center">{franchiseModel.f_id}</td>
+      <td className="">{franchiseModel.name}</td>
+        <td className="">{franchiseModel.sort_order}</td>
+      
+      <td className="p-2 w-1/3">
+        <textarea
+          rows={3}
+          value={franchiseModel.des || ''}
+          readOnly
+          className="w-full resize-none border-none bg-transparent"
+        />
+      </td>
+      <td className="">
+        <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${franchiseModel.status === 1 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+          }`}>
+          {franchiseModel.status === 1 ? 'Active' : 'Inactive'}
+        </span>
+      </td>
+
+      <td className="grid grid-cols-1 border-l">
+        <div className="flex justify-center">
+          <div className="hs-tooltip ti-main-tooltip">
+            <button
+              onClick={() => onEdit(franchiseModel)}
+              className="hs-tooltip-toggle w-8 h-8 ti-btn rounded-full p-0 transition-none focus:outline-none ti-btn-soft-secondary"
+            >
+              <i className="ti ti-pencil"></i>
+              <span
+                className="hs-tooltip-content ti-main-tooltip-content py-1 px-2 bg-gray-900 text-xs font-medium text-white shadow-sm dark:bg-slate-700 hidden"
+                role="tooltip"
+                data-popper-placement="top"
+                style={{
+                  position: "fixed",
+                  inset: "auto auto 0px 0px",
+                  margin: "0px",
+                  transform: "translate(953px, -281px)",
+                }}
+              >
+                Edit
+              </span>
+            </button>
+          </div>
+
+          <div className="hs-tooltip ti-main-tooltip">
+            <button
+              type="button"
+              onClick={() => onDelete(franchiseModel.f_id)}
+              className="todo-remove hs-tooltip-toggle w-8 h-8 ti-btn rounded-full p-0 transition-none focus:outline-none ti-btn-soft-danger"
+            >
+              <i className="ti ti-trash"></i>
+              <span
+                className="hs-tooltip-content ti-main-tooltip-content py-1 px-2 bg-gray-900 text-xs font-medium text-white shadow-sm dark:bg-slate-700"
+                role="tooltip"
+                data-popper-placement="top"
+                style={{
+                  position: "fixed",
+                  inset: "auto auto 0px 0px",
+                  margin: "0px",
+                  transform: "translate(985px, -281px)",
+                }}
+              >
+                Delete
+              </span>
+            </button>
+          </div>
+        </div>
+      </td>
+    </tr>
+  );
+};
+
+export default FranchiseOverview;
