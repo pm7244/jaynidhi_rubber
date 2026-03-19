@@ -1,0 +1,775 @@
+﻿
+ <%- include('include/head') %>
+
+<body>
+
+	
+<div class="cursor"></div>
+
+ <%- include('include/header') %>
+
+
+
+	<!-- Main Slider Two -->
+    <section class="main-slider-two">
+		<div class="main-slider-carousel owl-theme owl-carousel">
+
+			 <% web_slider.forEach(function(slider){ %>
+		
+			<!-- Slide 01 -->
+			<div class="slide">
+               <div class="image-layer" style="background-image: url('/api/transform/<%= JSON.parse(slider.image)[0] %>')"></div>
+				<div class="auto-container">
+					<!-- Content Column -->
+					<div class="content-column">
+						<div class="inner-column">
+							<!-- <div class="title"> Welcome You Industo</span></div> -->
+							<h1><%- slider.title %></h1>
+							<div class="text"><%- slider.subtitle %></div>
+							<div class="clearfix">
+								<div class="pull-left">
+									<div class="button-box">
+										<a href="/contact" class="theme-btn btn-style-three clearfix">
+											<span class="btn-wrap">
+												<span class="text-one">Explore More</span>
+												<span class="text-two">Explore More</span>
+											</span>
+											<span class="plus flaticon-plus"></span>
+										</a>
+									</div>
+								</div>
+								<div class="pull-left">
+									<div class="phone-box">
+										<div class="box-inner">
+											<span class="icon flaticon-telephone"></span>
+											Call Us Now
+											<strong>+91 93282 14131</strong>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<% }) %>
+			<!-- End Slide 01 -->
+		
+		</div>
+		
+		<!-- Social Box -->
+		<ul class="social-box">
+			<li><a href="#" class="fa fa-facebook"> <span>Facebook</span></a></li>
+			<li><a href="#" class="fa fa-twitter"> <span>Twitter</span></a></li>
+			<li><a href="#" class="fa fa-instagram"> <span>Instagram</span></a></li>
+		</ul>
+		<!-- End Social Box -->
+		<div class="pattern-layer" style="background-image:url(images/main-slider/shape-layer.png)"></div>
+
+    </section>
+    <!-- End Main Slider Section -->
+	
+	<!-- About Section Two -->
+	<section class="about-section-two" style="background-image:url(images/background/pattern-14.png); color: none !important;" >
+		<div class="auto-container">
+			<div class="row clearfix">
+			
+				<!-- Image Column -->
+				<div class="image-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+						<div class="year-box">
+							<h2><span class="odometer" data-count="<%= home && home[0] && home[0].about_years_experience %>"></span>+</h2>
+							Years
+						</div>
+						<div class="image wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+								<img src="/api/transform/<%= JSON.parse(home[0].about_image)[0] %>" alt="" />
+						</div>
+						<div class="image-two wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+									<img src="/api/transform/<%= JSON.parse(home[0].about_image_small)[0] %>" alt="" />
+						</div>
+					</div>
+				</div>
+				
+				<!-- Content Column -->
+				<div class="content-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+						<div class="sec-title-two">
+							<div class="title"><%= home[0].about_heading_title %></div>
+							<h2><%= home[0].about_title %></h2>
+							<div class="text"><%= home[0].about_des %></div>
+						</div>
+						<div class="row clearfix">
+						
+							
+						
+							
+						</div>
+						
+						<!-- Button Box -->
+						<div class="button-box">
+							<a href="/about" class="theme-btn btn-style-four clearfix">
+								<span class="btn-wrap">
+									<span class="text-one">Explore More</span>
+									<span class="text-two">Explore More</span>
+								</span>
+								<span class="plus flaticon-plus"></span>
+							</a>
+						</div>
+						
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+	<!-- End About Section Two -->
+	
+	<!-- CTA Section -->
+	<section class="cta-section-one">
+		<div class="auto-container">
+			<div class="inner-container"style = "background-color: transparent  !important;">
+		
+			</div>
+		</div>
+	</section>
+	<!-- End CTA Section -->
+	
+	<!-- Services Section Three -->
+	<section class="service-section-three" style="background-image:url(images/background/5.jpg)">
+		<div class="auto-container">
+			
+			<!-- Sec Title Two -->
+			<div class="sec-title-two light centered">
+				<div class="title">What We Do</div>
+				<h2>We Provide Best Services <br> For Insdustries </h2>
+			</div>
+			
+			<div class="row clearfix">
+				
+				<!-- Service Block Three -->
+				<div class="service-block-three col-lg-3 col-md-6 col-sm-12">
+					<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="color-layer">
+							<span class="color-one"></span>
+							<span class="color-two"></span>
+							<span class="color-three"></span>
+							<span class="color-four"></span>
+						</div>
+						<div class="icon-box">
+							<span class="icon flaticon-drop-of-liquid"></span>
+						</div>
+						<h5><a href="oil-gas.html">Petroleum Engineering</a></h5>
+						<div class="text">Do eiusmod tempor incididunt ut labore et dolore magna aliqua maecenas facilisis.</div>
+						<a class="plus-icon flaticon-plus" href="oil-gas.html"></a>
+					</div>
+				</div>
+				
+				<!-- Service Block Three -->
+				<div class="service-block-three col-lg-3 col-md-6 col-sm-12">
+					<div class="inner-box wow fadeInLeft" data-wow-delay="150ms" data-wow-duration="1500ms">
+						<div class="color-layer">
+							<span class="color-one"></span>
+							<span class="color-two"></span>
+							<span class="color-three"></span>
+							<span class="color-four"></span>
+						</div>
+						<div class="icon-box">
+							<span class="icon flaticon-lightning"></span>
+						</div>
+						<h5><a href="oil-gas.html">Power And Energy</a></h5>
+						<div class="text">Do eiusmod tempor incididunt ut labore et dolore magna aliqua maecenas facilisis.</div>
+						<a class="plus-icon flaticon-plus" href="oil-gas.html"></a>
+					</div>
+				</div>
+				
+				<!-- Service Block Three -->
+				<div class="service-block-three col-lg-3 col-md-6 col-sm-12">
+					<div class="inner-box wow fadeInLeft" data-wow-delay="300ms" data-wow-duration="1500ms">
+						<div class="color-layer">
+							<span class="color-one"></span>
+							<span class="color-two"></span>
+							<span class="color-three"></span>
+							<span class="color-four"></span>
+						</div>
+						<div class="icon-box">
+							<span class="icon flaticon-bionic-eye"></span>
+						</div>
+						<h5><a href="oil-gas.html">Automation Industry</a></h5>
+						<div class="text">Do eiusmod tempor incididunt ut labore et dolore magna aliqua maecenas facilisis.</div>
+						<a class="plus-icon flaticon-plus" href="oil-gas.html"></a>
+					</div>
+				</div>
+				
+				<!-- Service Block Three -->
+				<div class="service-block-three col-lg-3 col-md-6 col-sm-12">
+					<div class="inner-box wow fadeInLeft" data-wow-delay="450ms" data-wow-duration="1500ms">
+						<div class="color-layer">
+							<span class="color-one"></span>
+							<span class="color-two"></span>
+							<span class="color-three"></span>
+							<span class="color-four"></span>
+						</div>
+						<div class="icon-box">
+							<span class="icon flaticon-maintenance"></span>
+						</div>
+						<h5><a href="oil-gas.html">Machinery Production</a></h5>
+						<div class="text">Do eiusmod tempor incididunt ut labore et dolore magna aliqua maecenas facilisis.</div>
+						<a class="plus-icon flaticon-plus" href="oil-gas.html"></a>
+					</div>
+				</div>
+				
+			</div>
+			
+			<!-- Btn Box -->
+			<div class="btn-box text-center">
+				<a href="services.html" class="theme-btn btn-style-two clearfix">
+					<span class="btn-wrap">
+						<span class="text-one">More Service</span>
+						<span class="text-two">More Service</span>
+					</span>
+					<span class="plus flaticon-plus"></span>
+				</a>
+			</div>
+			
+		</div>
+	</section>
+	<!-- End Services Section Three -->
+
+<!-- Products Section -->
+	<section class="products-section">
+		<div class="pattern-layer" style="background-image:url(images/background/pattern-5.png)"></div>
+		<div class="pattern-layer-two" style="background-image:url(images/background/pattern-6.png)"></div>
+		<div class="pattern-layer-three" style="background-image:url(images/background/pattern-7.png)"></div>
+		<div class="pattern-layer-four" style="background-image:url(images/background/pattern-8.png)"></div>
+		<div class="pattern-layer-five" style="background-image:url(images/background/pattern-11.png)"></div>
+		<div class="auto-container">
+			<div class="sec-title centered">
+				<div class="big-text">Infrastructure</div>
+				<div class="title"><%= home[0].infrastructure_heading %></div>
+				<h2><%= home[0].infrastructure_title %></h2>
+			</div>
+			<div class="products-carousel owl-carousel owl-theme">
+			<% infrastructure.forEach(function(infra){ %>
+					<!-- Product Block -->
+				<div class="product-block">
+					<div class="inner-box">
+						<div class="color-layer"></div>
+						<div class="image-box">
+							<div class="image">
+								<a href="oil-gas.html">	<img src="/api/transform/<%= JSON.parse(infra.infrastructure_image)[0] %>" alt="" /></a>
+							</div>
+						</div>
+						<h5><a href="oil-gas.html"style= "margin:1%"><%= infra.infrastructure_name %></a></h5>
+						<div class="category">Drill Machine</div>
+						<div class="lower-box clearfix">
+							<div class="pull-left">
+								<div class="price" style="padding-bottom: 30px;"></div>
+							</div>
+							<div class="pull-right">
+							
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			<% }) %>
+				
+		
+				
+			</div>
+		</div>
+	</section>
+	<!-- End Products Section -->
+
+<style>
+	.tabs-header {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+</style>
+
+
+
+
+		<!-- Project Section Three -->
+<section class="project-section-three">
+    <div class="auto-container">
+        <!-- Sec Title Three -->
+        <div class="sec-title-three centered">
+            <div class="title"><%= home[0].product_heading %></div>
+            <h2><%= home[0].product_title %></h2>
+        </div>
+        <div class="inner-container">
+                
+            <!-- Project Tabs -->
+            <div class="project-tab">
+
+                <div class="tab-btns-box">
+                    <!--Tabs Header-->
+                    <div class="tabs-header">
+                      <ul class="project-tab-btns clearfix">
+  <% product.forEach(function(prod, index){ %>
+    <li 
+      class="p-tab-btn <%= index === 0 ? 'active-btn' : '' %>"
+      data-tab="#p-tab-<%= prod.product_id %>"
+    >
+      <span class="icon flaticon-drop-of-liquid"></span>
+      <%= prod.product_name %>
+    </li>
+  <% }) %>
+</ul>
+
+                    </div>
+                </div>
+                
+                <!--Tabs Content-->  
+<div class="p-tabs-content">
+
+  <% product.forEach(function(prod, pIndex){ %>
+    <div 
+      class="p-tab <%= pIndex === 0 ? 'active-tab' : '' %>" 
+      id="p-tab-<%= prod.product_id %>"
+    >
+      <div class="project-carousel owl-theme owl-carousel">
+
+        <% 
+          const relatedCats = product_category.filter(
+            cat => Number(cat.product_id) === Number(prod.product_id)
+          );
+        %>
+
+        <% relatedCats.forEach(function(cat){ %>
+          <!-- Project Block -->
+          <div class="project-block">
+            <div class="inner-box">
+
+              <!-- IMAGE -->
+              <div class="image">
+         <img src="/api/transform/<%= JSON.parse(cat.cat_image)[0] %>" alt="<%= cat.cat_name %>" />
+				
+              </div>
+
+              <div class="clearfix">
+                <div class="content-box">
+                  <h3>
+                    <a href="/products/<%= cat.product_cat_slug %>">
+                      <%= cat.cat_name %>
+                    </a>
+                  </h3>
+
+                  <div class="text">
+                    <%= cat.short_des %>
+                  </div>
+
+                  <div class="button-box">
+                    <a href="/products/<%= cat.product_cat_slug %>" class="theme-btn explore-btn">
+                      Read More
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        <% }) %>
+
+      </div>
+    </div>
+  <% }) %>
+
+</div>
+
+
+
+            </div>
+            
+            <div class="lower-box text-right">
+                <a href="#"><span class="plus flaticon-plus"></span>View All</a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+	<!-- End Project Section Three -->
+	
+
+	<!-- End Team Section Two -->
+	
+
+	
+	<!-- Faq Section -->
+	<section class="faq-section">
+		<div class="auto-container">
+			<div class="row clearfix">
+				
+				<!-- Title Column -->
+				<div class="title-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+						<div class="sec-title-two">
+							<div class="title">Freequently Asked Question</div>
+							<h2>Get Every Single Answer From Here</h2>
+						</div>
+						<div class="image">
+							<img src="images/resource/faq.jpg" alt="" />
+						</div>
+					</div>
+				</div>
+				
+				<!-- Accordion Column -->
+				<div class="accordion-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+						<div class="upper-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</div>
+						
+						<!-- Accordian Box -->
+						<ul class="accordion-box">
+
+							<!--Block-->
+							<li class="accordion block">
+								<div class="acc-btn"><div class="icon-outer"><span class="icon icon-plus fa fa-plus"></span> <span class="icon icon-minus fa fa-minus"></span></div>How do Manage Quality Assurance?</div>
+								<div class="acc-content">
+									<div class="content">
+										<div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</div>
+									</div>
+								</div>
+							</li>
+
+							<!--Block-->
+							<li class="accordion block active-block">
+								<div class="acc-btn active"><div class="icon-outer"><span class="icon icon-plus fa fa-plus"></span> <span class="icon icon-minus fa fa-minus"></span></div>With diverse capabilities and extensive manufacturing?</div>
+								<div class="acc-content current">
+									<div class="content">
+										<div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</div>
+									</div>
+								</div>
+							</li>
+							
+							<!--Block-->
+							<li class="accordion block">
+								<div class="acc-btn"><div class="icon-outer"><span class="icon icon-plus fa fa-plus"></span> <span class="icon icon-minus fa fa-minus"></span></div>How do Manage Quality Assurance?</div>
+								<div class="acc-content">
+									<div class="content">
+										<div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</div>
+									</div>
+								</div>
+							</li>
+							
+							<!--Block-->
+							<li class="accordion block">
+								<div class="acc-btn"><div class="icon-outer"><span class="icon icon-plus fa fa-plus"></span> <span class="icon icon-minus fa fa-minus"></span></div>With diverse capabilities and extensive manufacturing?</div>
+								<div class="acc-content">
+									<div class="content">
+										<div class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</div>
+									</div>
+								</div>
+							</li>
+							
+						</ul>
+						
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+	<!-- End Faq Section -->
+
+	<style>
+		.testimonial-section .counter-block .icon-box .icon  {
+			padding-left: 8px !important;
+			margin-bottom: 10px;
+		}
+		
+	</style>
+	
+	<!-- Testimonial Section -->
+	<section class="testimonial-section" style="background-image:url(images/background/6.jpg)">
+		<div class="auto-container">
+			<div class="row clearfix">
+				
+				<!-- Counter Column -->
+				<div class="counter-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+						<div class="sec-title-two">
+							<div class="title"><%= home[0].testimonial_heading %></div>
+							<h2><%= home[0].testimonial_title %></h2>
+						</div>
+						<div class="row clearfix">
+						
+   
+  <%
+  const numbers = JSON.parse(home[0].counter_number || '[]');
+  const names   = JSON.parse(home[0].counter_name || '[]');
+  const images     = JSON.parse(home[0].counter_icon || '[]')
+%>
+
+<% numbers.forEach(function(num, index){ %>
+  <div class="counter-block col-lg-6 col-md-6 col-sm-12">
+    <div class="inner-block">
+      <div class="icon-box">
+		<div class="icon">
+			 <img style="width: 45px;  margin-bottom: 10px;"
+          src="/api/transform/<%= images[index] %>" 
+          alt="<%= names[index] %>"
+        >
+
+		</div>
+       
+      </div>
+
+      <h3>
+        <span class="odometer" data-count="<%= num %>"></span>+
+      </h3>
+
+      <div class="counter-text">
+        <%= names[index] || '' %>
+      </div>
+    </div>
+  </div>
+<% }) %>
+
+
+						
+					
+							
+						</div>
+					</div>
+				</div>
+				
+				<!-- Carousel Column -->
+				<div class="carousel-column col-lg-6 col-md-12 col-sm-12">
+					<div class="inner-column">
+			<div class="single-verticle-carousel">
+
+  <% for (let i = 0; i < testimonials.length; i += 2) { %>
+    <div>
+      
+      <!-- Testimonial 1 -->
+      <div class="testimonial-block">
+        <div class="inner-box">
+          <div class="quote flaticon-quote-3"></div>
+
+          <!-- STATIC IMAGE -->
+          <div class="author-image">
+            <img src="api/transform/<%= JSON.parse(testimonials[i].customer_img)[0] %>" alt="Client">
+          </div>
+
+          <div class="text">
+            <%= testimonials[i].review %>
+          </div>
+
+          <div class="clearfix">
+            <div class="pull-left">
+              <h4><%= testimonials[i].customer_name %></h4>
+            </div>
+            <div class="pull-right">
+              <div class="rating">
+                Rating&nbsp;
+                <span class="fa fa-star"></span>
+                <span class="fa fa-star"></span>
+                <span class="fa fa-star"></span>
+                <span class="fa fa-star"></span>
+                <span class="fa fa-star"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 (if exists) -->
+      <% if (testimonials[i + 1]) { %>
+        <div class="testimonial-block">
+          <div class="inner-box">
+            <div class="quote flaticon-quote-3"></div>
+
+            <!-- STATIC IMAGE -->
+            <div class="author-image">
+              <img src="api/transform/<%= JSON.parse(testimonials[i + 1].customer_img)[0] %>" alt="Client">
+            </div>
+
+            <div class="text">
+              <%= testimonials[i + 1].review %>
+            </div>
+
+            <div class="clearfix">
+              <div class="pull-left">
+                <h4><%= testimonials[i + 1].customer_name %></h4>
+              </div>
+              <div class="pull-right">
+                <div class="rating">
+                  Rating&nbsp;
+                  <span class="fa fa-star"></span>
+                  <span class="fa fa-star"></span>
+                  <span class="fa fa-star"></span>
+                  <span class="fa fa-star"></span>
+                  <span class="fa fa-star"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+    </div>
+  <% } %>
+
+</div>
+
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+	<!-- End Testimonial Section -->
+
+
+		<!-- Clients Section -->
+	<section class="counter-section">
+		<div class="clients-section ">
+	<div class="auto-container">
+			<!-- Sec Title Three -->
+			<div class="sec-title alternate centered">
+				<div class="title"><%= home[0].client_heading %></div>
+				<h2><%= home[0].client_title %></h2>
+			</div>
+<div class="carousel-outer">
+  <!-- Sponsors Slider -->
+  <ul class="sponsors-carousel owl-carousel owl-theme">
+
+    <% home.forEach(function(item){ 
+         const logos = JSON.parse(item.client_logo); 
+    %>
+
+      <% logos.forEach(function(logo){ %>
+        <li>
+          <div class="image-box">
+            <a href="#">
+              <img src="/api/transform/<%= logo %>" alt="Client Logo">
+            </a>
+          </div>
+        </li>
+      <% }) %>
+
+    <% }) %>
+
+  </ul>
+</div>
+
+
+			
+		</div>
+		</div>
+	
+	</section>
+	<!-- End Clients Section -->
+	
+
+	
+	<!-- Info Section -->
+	<section class="info-section">
+		<div class="auto-container">
+			<div class="inner-container">
+				<div class="clearfix">
+				
+					<!-- Info Block -->
+					<div class="info-block col-lg-4 col-md-6 col-sm-12">
+						<div class="inner-box">
+							<div class="content">
+								<div class="icon flaticon-headphones-1"></div>
+								<strong>24/7 Clients Support</strong>
+								<div class="text">Commodo viverra maecenas accumsan lacus vel facilisis.</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Info Block -->
+					<div class="info-block col-lg-4 col-md-6 col-sm-12">
+						<div class="inner-box">
+							<div class="content">
+								<div class="icon flaticon-bulb"></div>
+								<strong>Creative Ideas</strong>
+								<div class="text">Commodo viverra maecenas accumsan lacus vel facilisis.</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Info Block -->
+					<div class="info-block col-lg-4 col-md-6 col-sm-12">
+						<div class="inner-box">
+							<div class="content">
+								<div class="icon flaticon-security"></div>
+								<strong>Super Safety</strong>
+								<div class="text">Commodo viverra maecenas accumsan lacus vel facilisis.</div>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End Info Section -->
+
+    <%- include('include/footer') %>
+	
+
+	
+</div>
+<!-- End Page Wrapper -->
+
+
+<script src="js/jquery.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script src="js/magnific-popup.min.js"></script>
+<script src="js/appear.js"></script>
+<script src="js/parallax.min.js"></script>
+<script src="js/tilt.jquery.min.js"></script>
+<script src="js/jquery.paroller.min.js"></script>
+<script src="js/owl.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/odometer.js"></script>
+<script src="js/slick.js"></script>
+<script src="js/backToTop.js"></script>
+<script src="js/jquery-ui.js"></script>
+<script src="js/cursor-script.js"></script>
+<script src="js/script.js"></script>
+
+
+				<script>
+					function equalHeightBoxes() {
+						const boxes = document.querySelectorAll('.product-block .inner-box');
+						let maxHeight = 0;
+
+						// Reset heights
+						boxes.forEach(box => {
+							box.style.height = 'auto';
+						});
+
+						// Find max height
+						boxes.forEach(box => {
+							if (box.offsetHeight > maxHeight) {
+								maxHeight = box.offsetHeight;
+							}
+						});
+
+						// Apply max height
+						boxes.forEach(box => {
+							box.style.height = maxHeight + 'px';
+						});
+					}
+
+					// Run on load
+					window.addEventListener('load', equalHeightBoxes);
+
+					// Run on resize (responsive)
+					window.addEventListener('resize', equalHeightBoxes);
+				</script>
+
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+
+</body>
+</html>

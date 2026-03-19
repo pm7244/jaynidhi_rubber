@@ -1,0 +1,126 @@
+    <%- include('include/head') %>
+<div class="cursor"></div>
+
+<!-- PageWrapper -->
+<div class="page-wrapper">
+ 	
+    <%- include('include/header') %>
+	
+	<!-- Page Title -->
+<section class="page-title" 
+  style="background-image: url('/api/transform/<%= JSON.parse(web_infrastructure[0].banner_image)[0] %>')">
+        <div class="auto-container">
+			<ul class="bread-crumb clearfix">
+				<li><a href="/">Home</a></li>
+				<li><%- web_infrastructure[0].breadcrumb %></li>
+			</ul>
+			<h2><%- web_infrastructure[0].breadcrumb %></h2>
+        </div>
+    </section>
+    <!-- End Page Title -->
+
+    <style>
+      .service-list{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.iconsmall {
+ padding: 25%;
+}
+
+/* Mobile view */
+@media (max-width: 767px){
+  .service-list{
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+    </style>
+
+    <!-- Service Section -->
+	<section class="service-section-two">
+		<div class="image-layer" style="background-image:url(images/background/1.jpg)"></div>
+		<div class="pattern-layer-one" style="background-image:url(images/background/pattern-1.png)"></div>
+		<div class="pattern-layer-two" style="background-image:url(images/background/pattern-2.png)"></div>
+		<div class="pattern-layer-three" style="background-image:url(images/background/pattern-3.png)"></div>
+		<div class="auto-container">
+			<div class="sec-title centered">
+				<div class="big-text">Infrastructure</div>
+				<div class="title"><%- web_infrastructure[0].infrastructure_heading	 %></div>
+				<h2><%- web_infrastructure[0].infrastructure_title %></h2>
+			</div>
+	<div class="service-list" >
+<% infrastructure.forEach(function(infra){ %>
+  <!-- Service Block 1 -->
+  <div class="service-block-two">
+    <div class="inner-box">
+      <div class="image">
+        <img src="/api/transform/<%= JSON.parse(infra.infrastructure_image)[0] %>" alt="" />
+        <div class="overlay-box">
+          <span class="icon flaticon-drop-of-liquid"></span>
+
+<div class="icon">
+  <img src="/api/transform/<%= JSON.parse(infra.infrastructure_icon)[0] %>" alt="icons" class="iconsmall"  >
+</div>
+
+          <div class="content">
+            <h5><%- infra.infrastructure_name %></h5>
+            <div class="title">Infrastructure</div>
+          </div>
+        </div>
+        <div class="overlay-box-two">
+          <span class="icon-two flaticon-drop-of-liquid"></span>
+          <div class="icon-two">
+            <img src="/api/transform/<%= JSON.parse(infra.infrastructure_icon)[0] %>" alt="icons" class="iconsmall"  >
+          </div>
+          <div class="overlay-inner">
+            <div class="overlay-content">
+              <h5><%- infra.infrastructure_name %></h5>
+              <div class="text"><%- infra.infrastructure_des %></div>
+         
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% }) %>
+
+
+
+</div>
+		</div>
+	</section>
+	<!-- End Service Section -->
+
+	
+    <%- include('include/footer') %>
+	
+</div>
+<!-- End Page Wrapper -->
+
+<script src="js/jquery.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script src="js/magnific-popup.min.js"></script>
+<script src="js/appear.js"></script>
+<script src="js/appear-2.js"></script>
+<script src="js/parallax.min.js"></script>
+<script src="js/tilt.jquery.min.js"></script>
+<script src="js/jquery.paroller.min.js"></script>
+<script src="js/owl.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/odometer.js"></script>
+<script src="js/slick.js"></script>
+<script src="js/backToTop.js"></script>
+<script src="js/jquery-ui.js"></script>
+<script src="js/cursor-script.js"></script>
+<script src="js/script.js"></script>
+
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+
+</body>
+</html>

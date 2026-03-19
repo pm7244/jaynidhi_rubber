@@ -1,0 +1,283 @@
+<%- include('include/head') %>
+
+	<body>
+		<div class="cursor"></div>
+
+		<%- include('include/header') %>
+
+			<!-- Page Title -->
+			<section class="page-title"
+				style="background-image: url('/api/transform/<%= JSON.parse(contact[0].banner_image)[0] %>')">
+				<div class="auto-container">
+					<ul class="bread-crumb clearfix">
+						<li><a href="/">Home</a></li>
+						<li>
+							<%= contact[0].breadcrumb %>
+						</li>
+					</ul>
+					<h2>
+						<%= contact[0].breadcrumb %>
+					</h2>
+				</div>
+			</section>
+			<!-- End Page Title -->
+
+			<!-- Contact Page Section -->
+			<section class="contact-page-section">
+				<div class="auto-container">
+					<!-- Sec Title Three -->
+					<div class="sec-title-three centered">
+						<h2>
+							<%= contact[0].contact_title %>
+						</h2>
+					</div>
+
+					<div class="row clearfix">
+
+						<!-- Location Block -->
+						<div class="location-block col-lg-4 col-md-6 col-sm-12">
+							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+								<div class="content">
+									<span class="icon flaticon-message"></span>
+									<strong>Email Address</strong>
+									Sent mail asap anytime
+								</div>
+								<%= address[0].email %>
+
+							</div>
+						</div>
+
+						<!-- Location Block -->
+						<div class="location-block col-lg-4 col-md-6 col-sm-12">
+							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+								<div class="content">
+									<span class="icon flaticon-call"></span>
+									<strong>Phone Number</strong>
+									call us asap anytime
+								</div>
+
+								<% let phones=[]; if (Array.isArray(address[0].phone_no)) { phones=address[0].phone_no;
+									} else if (typeof address[0].phone_no==='string' ) { try {
+									phones=JSON.parse(address[0].phone_no); } catch (e) { phones=[address[0].phone_no];
+									} } %>
+
+									<% phones.forEach(function(num){ %>
+										<div>
+											+91 <%= num %>
+										</div>
+										<% }) %>
+							</div>
+						</div>
+
+						<!-- Location Block -->
+						<div class="location-block col-lg-4 col-md-6 col-sm-12">
+							<div class="inner-box wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+								<div class="content">
+									<span class="icon flaticon-home"></span>
+									<strong>Office Address</strong>
+									Sent mail asap anytime
+								</div>
+								<%= address[0].address %>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+			</section>
+			<!-- End Location Section -->
+
+			<!-- Map Column -->
+			<section class="map-section">
+				<div class="auto-container">
+					<div class="inner-container">
+						<!-- Map Outer -->
+						<div class="map-outer">
+							<%- contact[0].map %>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- End Map Column -->
+
+			<!-- Contact Form Section -->
+			<div class="contact-form-section">
+				<div class="pattern-layer" style="background-image:url(images/background/pattern-25.png)"></div>
+				<div class="auto-container">
+					<!-- Sec Title -->
+					<div class="sec-title alternate centered">
+						<div class="title"><%- contact[0].form_heading %></div>
+						<h2><%- contact[0].form_title %></h2>
+					</div>
+					<div class="inner-container">
+
+						<!-- Contact Form -->
+						<div class="contact-form">
+
+							<form id="contact-form">
+								<div class="row clearfix">
+
+									<div class="col-lg-6 col-md-6 col-sm-12 form-group">
+										<input type="text" name="name" placeholder="Name" required>
+									</div>
+
+									<div class="col-lg-6 col-md-6 col-sm-12 form-group">
+										<input type="email" name="email" placeholder="Your Email" required>
+									</div>
+
+									<div class="col-lg-6 col-md-6 col-sm-12 form-group">
+										<input type="text" name="phone_no" placeholder="Your Phone" required>
+									</div>
+
+									<div class="col-lg-6 col-md-6 col-sm-12 form-group">
+										<input type="text" name="subject" placeholder="Your Subject">
+									</div>
+
+									<div class="col-lg-12 col-md-12 col-sm-12 form-group">
+										<textarea name="message" placeholder="Message"></textarea>
+									</div>
+
+									<div class="col-lg-12 col-md-12 col-sm-12 form-group">
+										<button type="submit" class="theme-btn btn-style-eight clearfix">
+											<span class="btn-wrap">
+												<span class="text-one">Send Message</span>
+												<span class="text-two">Send Message</span>
+											</span>
+										</button>
+									</div>
+
+								</div>
+							</form>
+
+						</div>
+
+						<div class="col-lg-12">
+							<p id="enquiryMessage" style="margin-top:10px;font-weight:600;"></p>
+						</div>
+						<!--End Contact Form -->
+
+					</div>
+				</div>
+			</div>
+			<!-- End Contact Form Section -->
+
+			<%- include('include/footer') %>
+
+				</div>
+				<!-- End Page Wrapper -->
+
+				<script src="js/jquery.js"></script>
+				<script src="js/popper.min.js"></script>
+				<script src="js/bootstrap.min.js"></script>
+				<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+				<script src="js/appear.js"></script>
+				<script src="js/owl.js"></script>
+				<script src="js/wow.js"></script>
+				<script src="js/magnific-popup.min.js"></script>
+				<script src="js/validate.js"></script>
+				<script src="js/backToTop.js"></script>
+				<script src="js/jquery-ui.js"></script>
+				<script src="js/cursor-script.js"></script>
+				<script src="js/script.js"></script>
+
+				<script>
+					function equalHeightLocationBoxes() {
+						const boxes = document.querySelectorAll(
+							'.location-block .inner-box'
+						);
+						let maxHeight = 0;
+
+						// Reset heights
+						boxes.forEach(box => {
+							box.style.height = 'auto';
+						});
+
+						// Find tallest box
+						boxes.forEach(box => {
+							if (box.offsetHeight > maxHeight) {
+								maxHeight = box.offsetHeight;
+							}
+						});
+
+						// Apply equal height
+						boxes.forEach(box => {
+							box.style.height = maxHeight + 'px';
+						});
+					}
+
+					// Run on page load
+					window.addEventListener('load', equalHeightLocationBoxes);
+
+					// Run on window resize
+					window.addEventListener('resize', equalHeightLocationBoxes);
+				</script>
+			
+
+			<script>
+document.getElementById("contact-form").addEventListener("submit", async function (e) {
+e.preventDefault();
+
+const form = this;
+const formData = new FormData(form);
+const data = Object.fromEntries(formData.entries());
+
+const messageBox = document.getElementById("enquiryMessage");
+const submitBtn = form.querySelector('button[type="submit"]');
+
+submitBtn.disabled = true;
+submitBtn.innerText = "Sending...";
+
+try {
+
+if (!data.name || !data.email || !data.phone_no || !data.subject || !data.message) {
+messageBox.textContent = "Please fill in all fields.";
+messageBox.style.color = "red";
+
+setTimeout(() => {
+messageBox.textContent = "";
+}, 3000);
+
+submitBtn.disabled = false;
+submitBtn.innerText = "Send Message";
+return;
+}
+
+const res = await fetch("/api/createenquiries", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(data)
+});
+
+const result = await res.json();
+
+if (result.status) {
+messageBox.textContent = "Your enquiry has been sent successfully!";
+messageBox.style.color = "green";
+form.reset();
+} else {
+messageBox.textContent = "Failed: " + (result.error || "Unknown error");
+messageBox.style.color = "red";
+}
+
+setTimeout(() => {
+messageBox.textContent = "";
+}, 3000);
+
+} catch (err) {
+messageBox.textContent = "Error: " + err.message;
+messageBox.style.color = "red";
+
+setTimeout(() => {
+messageBox.textContent = "";
+}, 3000);
+}
+
+submitBtn.disabled = false;
+submitBtn.innerText = "Send Message";
+
+});
+</script>
+
+	</body>
+
+	</html>
